@@ -1,0 +1,14 @@
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\bin\Debug\net10.0\EmployeeManagementSystem.exe
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\bin\Debug\net10.0\EmployeeManagementSystem.deps.json
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\bin\Debug\net10.0\EmployeeManagementSystem.runtimeconfig.json
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\bin\Debug\net10.0\EmployeeManagementSystem.dll
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\bin\Debug\net10.0\EmployeeManagementSystem.pdb
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.AssemblyInfoInputs.cache
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.AssemblyInfo.cs
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.csproj.CoreCompileInputs.cache
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.dll
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\refint\EmployeeManagementSystem.dll
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.pdb
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\EmployeeManagementSystem.genruntimeconfig.cache
+C:\Users\المصرية\source\repos\EmployeeManagementSystem\EmployeeManagementSystem\obj\Debug\net10.0\ref\EmployeeManagementSystem.dll
