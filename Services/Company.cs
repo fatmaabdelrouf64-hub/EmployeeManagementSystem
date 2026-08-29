@@ -1,14 +1,18 @@
-﻿using EmployeeManagementSystem.Models;
+﻿using EmployeeManagementSystem.Delegates;
+using EmployeeManagementSystem.Events;
+using EmployeeManagementSystem.Models;
 using System;
+using EmployeeManagementSystem.Common;
 using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace EmployeeManagementSystem.Services
 {
     public class Company
     {
+        public event EventHandler<EmployeeEventArgs> EmployeeOnboarded;
+        public event EventHandler<EmployeeEventArgs> EmployeePromoted;
+
         public List<Employee> ActiveEmployees { get; set; } = new List<Employee>();
         public Dictionary<int, Department> Departments { get; set; } = new Dictionary<int, Department>();
         public Queue<Employee> Onboarding { get; set; } = new Queue<Employee>();
@@ -19,33 +23,41 @@ namespace EmployeeManagementSystem.Services
 
         public void AddDepartment(int id, string name)
         {
-            Department department = new Department();
-            department.Id = id;
-            department.Name = name;
+            Department department = new Department(id,name);
+            if (Departments.ContainsKey(id))
+            {
+                throw new InvalidOperationException("Department already exists");
+            }
+            else
+            {
 
-            Departments.Add(id, department);
-            ActionHistory.Push($"Added Department {name}");
+                Departments.Add(id, department);
+                ActionHistory.Push($"Added Department {name}");
+            }
 
         }
-        public void AddEmployee(int id, string name, DateTime HireDate, int DepartmentId, double Salary)
+        public Result<Employee> AddEmployee(int id, string name, DateTime HireDate, int DepartmentId, decimal Salary)
         {
-            Employee employee = new Employee();
-            employee.Id = id;
-            employee.Name = name;
-            employee.HireDate = HireDate;
-            employee.DepartmentId = DepartmentId;
-            employee.Salary = Salary;
+            Employee existingEmployee = SearchEmployee(id);
 
-            Onboarding.Enqueue(employee);
-            ActionHistory.Push($"Added Employee {name}");
-
-
+            if (existingEmployee != null)
+            {
+                return new Result<Employee>(false, "Employee already exists", null);
+            }
+            else
+            {
+                Employee employee = new Employee(id, name, HireDate, DepartmentId, Salary);
+                Onboarding.Enqueue(employee);
+                ActionHistory.Push($"Added Employee {name}");
+                return new Result<Employee>(true, "Employee added successfully", employee);
+            }
         }
         public void ProcessOnboarding()
         {
             Employee employee = Onboarding.Dequeue();
             ActiveEmployees.Add(employee);
             ActionHistory.Push($"Employee {employee.Name} is Active now");
+            EmployeeOnboarded?.Invoke(this, new EmployeeEventArgs(employee));
 
         }
 
@@ -66,6 +78,15 @@ namespace EmployeeManagementSystem.Services
                 }
             }
 
+            return null;
+        }
+        public Employee SearchEmployeeByName(string name)
+        {
+            foreach(Employee employee in ActiveEmployees)
+            {
+                if (employee.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                    return employee;
+            }
             return null;
         }
 
@@ -90,9 +111,9 @@ namespace EmployeeManagementSystem.Services
                 Console.WriteLine("Department not found");
             }
         }
-        public double CalculateAverageSalary()
+        public decimal CalculateAverageSalary()
         {
-            double totalSalary = 0;
+            decimal totalSalary = 0;
             foreach (Employee employee in ActiveEmployees)
             {
                 totalSalary += employee.Salary;
@@ -137,7 +158,40 @@ namespace EmployeeManagementSystem.Services
             }
         }
 
+
+        public List<Employee> FilterEmployees(EmployeeFilter filter)
+        {
+            List<Employee> result = new List<Employee>();
+            foreach (Employee employee in ActiveEmployees)
+            {
+                if (filter(employee))
+                    result.Add(employee);
+            }
+            return result;
+            
+
+        }
+        public void PromoteToManager(int employeeId)
+        {
+            Employee employee = SearchEmployee(employeeId);
+
+            if (employee == null)
+                throw new InvalidOperationException("Employee not found");
+
+            Manager manager = new Manager(employee.Id, employee.Name, employee.HireDate, employee.DepartmentId, employee.Salary, new List<Employee>());
+
+            ActiveEmployees.Remove(employee);
+            ActiveEmployees.Add(manager);
+
+            ActionHistory.Push($"Employee {employee.Name} promoted to Manager");
+            EmployeePromoted?.Invoke(this, new EmployeeEventArgs(manager));
+        }
+
+
+
     }
+
+  
 }
 
 

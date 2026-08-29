@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\المصرية\\source\\repos\\EmployeeManagementSystem\\EmployeeManagementSystem\\EmployeeManagementSystem.csproj",
+      "projectUniqueName": "C:\\Users\\المصرية\\Documents\\.net Journey\\sprint 2-ds\\EmployeeManagementSystem\\EmployeeManagementSystem.csproj",
       "projectName": "EmployeeManagementSystem",
-      "projectPath": "C:\\Users\\المصرية\\source\\repos\\EmployeeManagementSystem\\EmployeeManagementSystem\\EmployeeManagementSystem.csproj",
+      "projectPath": "C:\\Users\\المصرية\\Documents\\.net Journey\\sprint 2-ds\\EmployeeManagementSystem\\EmployeeManagementSystem.csproj",
       "packagesPath": "C:\\Users\\المصرية\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\المصرية\\source\\repos\\EmployeeManagementSystem\\EmployeeManagementSystem\\obj\\",
+      "outputPath": "C:\\Users\\المصرية\\Documents\\.net Journey\\sprint 2-ds\\EmployeeManagementSystem\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\المصرية\\AppData\\Roaming\\NuGet\\NuGet.Config",
